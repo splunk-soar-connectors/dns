@@ -13,7 +13,6 @@
 # limitations under the License.
 """Reverse DNS lookup action."""
 
-from dns.reversename import from_address
 from soar_sdk.abstract import SOARClient
 from soar_sdk.action_results import (
     ActionOutput,
@@ -21,6 +20,8 @@ from soar_sdk.action_results import (
     OutputField,
 )
 from soar_sdk.params import Param, Params
+
+from dns.reversename import from_address
 
 from ..consts import LOOKUP_QUERY_ERROR, TARGET_NOT_IP
 from ..helper import create_resolver, error_message, is_ip_address
