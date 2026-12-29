@@ -52,24 +52,18 @@ class LookupDomainOutput(ActionOutput):
     """Forward lookup data in the aggregate shape used by the legacy action."""
 
     record_info_objects: list[RecordInfoOutput] = OutputField()
-    record_infos: list[str] = OutputField(
-        cef_types=["ip"], example_values=["122.122.122.122"]
-    )
+    record_infos: list[str] = OutputField(cef_types=["ip"], example_values=["122.122.122.122"])
 
 
 class LookupDomainSummary(ActionOutput):
     """Forward lookup summary fields."""
 
     total_record_infos: int | None = OutputField(example_values=[1, 6])
-    record_info: str | None = OutputField(
-        cef_types=["ip"], example_values=["122.122.122.122"]
-    )
+    record_info: str | None = OutputField(cef_types=["ip"], example_values=["122.122.122.122"])
     canonical_name: str | None = OutputField(example_values=["phantomtest.com."])
 
 
-def lookup_domain(
-    params: LookupDomainParams, soar: SOARClient, asset
-) -> LookupDomainOutput:
+def lookup_domain(params: LookupDomainParams, soar: SOARClient, asset) -> LookupDomainOutput:
     """Query DNS records for a domain or host name."""
     domain = params.domain
     record_type = params.type or "A"
@@ -107,8 +101,6 @@ def lookup_domain(
         f"Canonical name: {answer.canonical_name}"
     )
     return LookupDomainOutput(
-        record_info_objects=[
-            RecordInfoOutput(record_info=record) for record in records
-        ],
+        record_info_objects=[RecordInfoOutput(record_info=record) for record in records],
         record_infos=records,
     )

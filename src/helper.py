@@ -39,7 +39,9 @@ def error_message(exc: Exception) -> str:
     """Format resolver errors in the legacy connector's familiar form."""
     args = exc.args
     error_code = "Error code unavailable"
-    message = "Unknown error occurred. Please check the asset configuration and|or action parameters."
+    message = (
+        "Unknown error occurred. Please check the asset configuration and|or action parameters."
+    )
     if len(args) > 1:
         error_code, message = args[0], args[1]
     elif args:

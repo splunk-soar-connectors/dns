@@ -89,9 +89,7 @@ def test_forward_lookup_explicitly_serializes_missing_values(monkeypatch):
         def resolve(self, *_args):
             raise RuntimeError("The DNS query name does not exist: missing.example.")
 
-    monkeypatch.setattr(
-        forward_module, "create_resolver", lambda _server: MissingResolver()
-    )
+    monkeypatch.setattr(forward_module, "create_resolver", lambda _server: MissingResolver())
     soar = FakeSOAR()
     result = lookup_domain(
         LookupDomainParams(domain="missing.example", type=None),
@@ -110,20 +108,15 @@ def test_reverse_lookup_serializes_canonical_summary(monkeypatch):
 
     monkeypatch.setattr(
         "src.actions.lookup_ip.create_resolver",
-        lambda _server: SimpleNamespace(
-            resolve=lambda *_args: Answer(["host.example."])
-        ),
+        lambda _server: SimpleNamespace(resolve=lambda *_args: Answer(["host.example."])),
     )
     soar = FakeSOAR()
-    result = lookup_ip(
-        LookupIpParams(ip="192.0.2.1"), soar, SimpleNamespace(dns_server=None)
-    )
+    result = lookup_ip(LookupIpParams(ip="192.0.2.1"), soar, SimpleNamespace(dns_server=None))
 
     assert isinstance(result, LookupIpOutput)
     assert result.model_dump() == {"hostname": "host.example."}
     assert soar.message == (
-        "Ip: 192.0.2.1\nHostname: host.example.\n"
-        "Canonical name: 1.2.0.192.in-addr.arpa."
+        "Ip: 192.0.2.1\nHostname: host.example.\nCanonical name: 1.2.0.192.in-addr.arpa."
     )
     assert soar.summary.model_dump() == {
         "ip": "192.0.2.1",
@@ -143,17 +136,11 @@ def test_reverse_lookup_serializes_canonical_summary(monkeypatch):
 def test_reverse_lookup_missing_ptr_explicitly_serializes_null(monkeypatch):
     class MissingResolver:
         def resolve(self, *_args):
-            raise RuntimeError(
-                "The DNS query name does not exist: missing.in-addr.arpa."
-            )
+            raise RuntimeError("The DNS query name does not exist: missing.in-addr.arpa.")
 
-    monkeypatch.setattr(
-        "src.actions.lookup_ip.create_resolver", lambda _server: MissingResolver()
-    )
+    monkeypatch.setattr("src.actions.lookup_ip.create_resolver", lambda _server: MissingResolver())
     soar = FakeSOAR()
-    result = lookup_ip(
-        LookupIpParams(ip="192.0.2.8"), soar, SimpleNamespace(dns_server=None)
-    )
+    result = lookup_ip(LookupIpParams(ip="192.0.2.8"), soar, SimpleNamespace(dns_server=None))
 
     assert result.get_status() is True
     assert result.get_param() == {"ip": "192.0.2.8"}

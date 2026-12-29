@@ -49,9 +49,7 @@ class LookupIpSummary(ActionOutput):
     """Reverse lookup summary fields in the original table order."""
 
     ip: str | None = OutputField(column_name="IP Address", cef_types=["ip"])
-    hostname: str | None = OutputField(
-        column_name="Hostname", cef_types=["host name", "domain"]
-    )
+    hostname: str | None = OutputField(column_name="Hostname", cef_types=["host name", "domain"])
     canonical_name: str | None = OutputField()
 
 
@@ -81,8 +79,6 @@ def lookup_ip(params: LookupIpParams, soar: SOARClient, asset) -> LookupIpOutput
         hostname=hostname,
         canonical_name=canonical_name,
     )
-    soar.set_message(
-        f"Ip: {ip}\nHostname: {hostname}\nCanonical name: {canonical_name}"
-    )
+    soar.set_message(f"Ip: {ip}\nHostname: {hostname}\nCanonical name: {canonical_name}")
     soar.set_summary(summary)
     return LookupIpOutput(hostname=hostname)
